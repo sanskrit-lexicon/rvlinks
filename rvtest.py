@@ -30,12 +30,12 @@ def temp1():
   for iline,line in enumerate(f):
    lnum = iline+1
    if lnum == 128: break
-  print lnum
-  print line.encode('utf-8')
+  print(lnum)
+  print(line.encode('utf-8'))
   for ix,x in enumerate(line):
-   print ix,x.encode('utf-8'),ord(x)
+   print(ix,x.encode('utf-8'),ord(x))
    if ord(x) == 57347:
-    print "found bad character"
+    print("found bad character")
     exit(1)
 
 def temp2old(filein,fileout):
@@ -57,7 +57,7 @@ def temp2old(filein,fileout):
    if found:
     out = ''.join(outarr)
     lnum = iline+1
-    print "changed line #", lnum
+    print("changed line #", lnum)
    else:
     out = line
    fout.write(out)
@@ -81,7 +81,7 @@ def temp2(filein,fileout):
    try:
     fout.write(out + '\n')
    except:
-    print "problem at line # ",lnum
+    print("problem at line # ",lnum)
     exit(1)
  fout.close()
 
@@ -90,16 +90,16 @@ def temp3():
  with codecs.open(filein,"r","utf-8") as f:
   for iline,line in enumerate(f):
    lnum = iline+1
-   #print lnum
+   #print(lnum)
    if lnum == 118535:
-    print line.encode('utf-8')
+    print(line.encode('utf-8'))
     break
   exit(1)
-  print line.encode('utf-8')
+  print(line.encode('utf-8'))
   for ix,x in enumerate(line):
-   print ix,x.encode('utf-8'),ord(x)
+   print(ix,x.encode('utf-8'),ord(x))
    if ord(x) == 57347:
-    print "found bad character"
+    print("found bad character")
     exit(1)
 
 # bad characters at line 118519
@@ -117,7 +117,7 @@ def temp4():
    out = []
    found = False
    for ix,x in enumerate(line):
-    #print ix,x.encode('utf-8'),ord(x)
+    #print(ix,x.encode('utf-8'),ord(x)
     if ord(x) == 57347:
      found = True
      y = u"\u0903"  # visarga
@@ -131,9 +131,9 @@ def temp4():
     outline = line
    fout.write(outline + '\n')
  fout.close()
- print nfound,"bad visargas changed"
- print lnum,"lines read from",filein
- print lnum,"lines written to",fileout
+ print(nfound,"bad visargas changed")
+ print(lnum, "lines read from", filein)
+ print(lnum, "lines written to", fileout)
 
 def temp5(filein,fileout):
  #filein = "RV_sa-hn-ru-de-en_1.html"
@@ -162,8 +162,8 @@ def temp5(filein,fileout):
       out.append(visarga)
       out.append(prev)
      else:
-      print "Unexpected char before bad visarga %s" %(ord(xprev))
-      print "@ line",lnum
+      print("Unexpected char before bad visarga %s" %(ord(xprev)))
+      print("@ line",lnum)
       exit(1)
      found = True
      #out.append(y)
@@ -177,9 +177,9 @@ def temp5(filein,fileout):
    #fout.write(outline + '\n')
    fout.write(outline)
  fout.close()
- print nfound,"bad visargas changed"
- print lnum,"lines read from",filein
- print lnum,"lines written to",fileout
+ print(nfound,"bad visargas changed")
+ print(lnum, "lines read from", filein)
+ print(lnum, "lines written to", fileout)
 
 def temp6(filein,fileout):
  # Two additional adjustments:
@@ -231,11 +231,11 @@ def temp6(filein,fileout):
    fout.write(outline)
  fout.close()
  for o in counter:
-  print o,counter[o]
+  print(o,counter[o])
  #return
- print nfound,"lines changed"
- print lnum,"lines read from",filein
- print lnum,"lines written to",fileout
+ print(nfound,"lines changed")
+ print(lnum, "lines read from", filein)
+ print(lnum, "lines written to", fileout)
 
 def temp7(filein,fileout):
  fout = codecs.open(fileout,"w","utf-8")
@@ -250,9 +250,9 @@ def temp7(filein,fileout):
     nfound = nfound + 1
    fout.write(line + '\n')
  #return
- print nfound,"lines changed with intermediate carriage returns"
- print lnum,"lines read from",filein
- print lnum,"lines written to",fileout
+ print(nfound,"lines changed with intermediate carriage returns")
+ print(lnum, "lines read from", filein)
+ print(lnum, "lines written to", fileout)
 
 if __name__ == "__main__":
  option = sys.argv[1]
@@ -271,4 +271,4 @@ if __name__ == "__main__":
  elif option == '7':
   temp7(sys.argv[2],sys.argv[3])
  else:
-  print "unknown option"
+  print("unknown option")
