@@ -213,6 +213,8 @@ def analyze_hymns(recs,fileout):
     m = re.search(r'^<p class="%s">(.*)' %trancode,tranline)
     if not m:
      print('Anomaly at',verseid)
+     print('  unexpected translation line:',tranline)
+     exit(1)  # fail loud; previously fell through to m.group(1) AttributeError
     text = m.group(1)  # the beginning of translation
     if text.startswith('-%s-'%trancode):
      transtatus.append('No')  # no translation for this language
